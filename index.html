@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Timer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #1e1e1e;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      background: #2c2c2c;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.2);
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #ffcc00;
+    }
+    #timer {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .start { background: #4caf50; color: white; }
+    .pause { background: #f44336; color: white; }
+    .reset { background: #2196f3; color: white; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Pomodoro Timer</h1>
+    <div id="timer">25:00</div>
+    <button class="start" onclick="startTimer()">Start</button>
+    <button class="pause" onclick="pauseTimer()">Pause</button>
+    <button class="reset" onclick="resetTimer()">Reset</button>
+    <p id="status">Work Time 🍅</p>
+  </div>
+
+  <script>
+    let workTime = 25 * 60;  // 25 minutes
+    let breakTime = 5 * 60;  // 5 minutes
+    let isWork = true;
+    let timer = workTime;
+    let interval;
+
+    function updateDisplay() {
+      let minutes = Math.floor(timer / 60);
+      let seconds = timer % 60;
+      document.getElementById("timer").textContent =
+        (minutes < 10 ? "0" : "") + minutes + ":" +
+        (seconds < 10 ? "0" : "") + seconds;
+    }
+
+    function startTimer() {
+      if (!interval) {
+        interval = setInterval(() => {
+          timer--;
+          updateDisplay();
+          if (timer <= 0) {
+            if (isWork) {
+              timer = breakTime;
+              document.getElementById("status").textContent = "Break Time ☕";
+            } else {
+              timer = workTime;
+              document.getElementById("status").textContent = "Work Time 🍅";
+            }
+            isWork = !isWork;
+          }
+        }, 1000);
+      }
+    }
+
+    function pauseTimer() {
+      clearInterval(interval);
+      interval = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      isWork = true;
+      timer = workTime;
+      document.getElementById("status").textContent = "Work Time 🍅";
+      updateDisplay();
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>
